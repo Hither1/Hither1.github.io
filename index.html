@@ -200,6 +200,12 @@
       border-color: #e6b93a;
       background: rgba(230, 185, 58, 0.1);
     }
+    /* Open-World Bench environment previews */
+    .owb-worlds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 560px; margin: 10px 0 6px; }
+    .owb-worlds div { grid-column: span 2; position: relative; }
+    .owb-worlds div:nth-child(n+4) { grid-column: span 3; }
+    .owb-worlds img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+    .owb-worlds b { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(20, 22, 26, 0.62); padding: 1px 7px; border-radius: 50px; }
   </style>
 
   
@@ -838,9 +844,7 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
         <!--  -->
 
         <div class="row">
-  <!-- Column 1: Preprints / In Submission -->
   <div class="col-12">
-    <h2 class="mb-3">Preprints / In Submission</h2>
 
     <!-- Open-World Bench -->
     <div class="card-simple">
@@ -852,6 +856,13 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
         <span class="pub-publication">Benchmark, early release 2026.</span>
       </div>
       <h3 class="article-title mb-1 mt-3"><a href="https://hither1.github.io/open-world-bench/">Open-World Bench: Benchmarking Memory in Long-Horizon Embodied Agents</a></h3>
+      <a class="owb-worlds" href="https://hither1.github.io/open-world-bench/" target="_blank" rel="noopener">
+        <div><img src="/images/owb/teyvat.webp" alt="Teyvat environment" loading="lazy"><b>Teyvat</b></div>
+        <div><img src="/images/owb/wildlands.webp" alt="Wildlands environment" loading="lazy"><b>Wildlands</b></div>
+        <div><img src="/images/owb/skylands.webp" alt="Skylands environment" loading="lazy"><b>Skylands</b></div>
+        <div><img src="/images/owb/minecraft.webp" alt="Minecraft environment" loading="lazy"><b>Minecraft</b></div>
+        <div><img src="/images/owb/mobile-manipulation.webp" alt="Mobile manipulation environment" loading="lazy"><b>Mobile manipulation</b></div>
+      </a>
       <div class="btn-links">
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://hither1.github.io/open-world-bench/" target="_blank" rel="noopener">Website</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://github.com/Hither1/open-world-bench" target="_blank" rel="noopener">Code</a>
