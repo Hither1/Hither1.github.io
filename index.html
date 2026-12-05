@@ -201,11 +201,23 @@
       background: rgba(230, 185, 58, 0.1);
     }
     /* Open-World Bench environment previews */
-    .owb-worlds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; max-width: 560px; margin: 10px 0 6px; }
+    /* Papers with an image or video: media on the left, text on the right */
+    .card-simple.pub-has-media { display: flex; gap: 16px; align-items: flex-start; }
+    .pub-has-media .pub-media { flex: 0 0 320px; max-width: 320px; margin: 4px 0; }
+    .pub-has-media .pub-media > img,
+    .pub-has-media .pub-media > video { display: block; width: 100%; height: auto; border-radius: 6px; }
+    .pub-has-media .pub-media > iframe { display: block; width: 100%; border: 1px solid #000; border-radius: 6px; }
+    .pub-has-media .pub-media > img { aspect-ratio: 16 / 9; object-fit: cover; object-position: center 65%; }
+    .pub-has-media .pub-body { flex: 1 1 auto; min-width: 0; }
+    @media (max-width: 767px) {
+      .card-simple.pub-has-media { flex-direction: column; gap: 6px; }
+      .pub-has-media .pub-media { flex-basis: auto; max-width: 100%; width: 100%; }
+    }
+    .owb-worlds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
     .owb-worlds div { grid-column: span 2; position: relative; }
     .owb-worlds div:nth-child(n+4) { grid-column: span 3; }
     .owb-worlds img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
-    .owb-worlds b { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(20, 22, 26, 0.62); padding: 1px 7px; border-radius: 50px; }
+    .owb-worlds b { position: absolute; left: 4px; bottom: 4px; font-size: 9.5px; font-weight: 600; line-height: 1.4; color: #fff; background: rgba(20, 22, 26, 0.62); padding: 0 6px; border-radius: 50px; white-space: nowrap; }
   </style>
 
   
@@ -847,7 +859,17 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
   <div class="col-12">
 
     <!-- Open-World Bench -->
-    <div class="card-simple">
+    <div class="card-simple pub-has-media">
+      <div class="pub-media">
+      <a class="owb-worlds" href="https://hither1.github.io/open-world-bench/" target="_blank" rel="noopener">
+        <div><img src="/images/owb/teyvat.webp" alt="Teyvat environment" loading="lazy"><b>Teyvat</b></div>
+        <div><img src="/images/owb/wildlands.webp" alt="Wildlands environment" loading="lazy"><b>Wildlands</b></div>
+        <div><img src="/images/owb/skylands.webp" alt="Skylands environment" loading="lazy"><b>Skylands</b></div>
+        <div><img src="/images/owb/minecraft.webp" alt="Minecraft environment" loading="lazy"><b>Minecraft</b></div>
+        <div><img src="/images/owb/mobile-manipulation.webp" alt="Mobile manipulation environment" loading="lazy"><b>Mobile manipulation</b></div>
+      </a>
+      </div>
+      <div class="pub-body">
       <div class="article-metadata">
         <div>
           <span><b>Chloe Su</b></span>, <span><a href="https://yirantao1000.github.io/">Yiran Tao</a></span>, <span><a href="https://raventhatfly.github.io/">Feiyang Wu</a></span>, <span><a href="https://yuejiangliu.github.io/">Yuejiang Liu</a></span>, <span><a href="https://yilundu.github.io/">Yilun Du</a></span>
@@ -856,17 +878,11 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
         <span class="pub-publication">Benchmark, early release 2026.</span>
       </div>
       <h3 class="article-title mb-1 mt-3"><a href="https://hither1.github.io/open-world-bench/">Open-World Bench: Benchmarking Memory in Long-Horizon Embodied Agents</a></h3>
-      <a class="owb-worlds" href="https://hither1.github.io/open-world-bench/" target="_blank" rel="noopener">
-        <div><img src="/images/owb/teyvat.webp" alt="Teyvat environment" loading="lazy"><b>Teyvat</b></div>
-        <div><img src="/images/owb/wildlands.webp" alt="Wildlands environment" loading="lazy"><b>Wildlands</b></div>
-        <div><img src="/images/owb/skylands.webp" alt="Skylands environment" loading="lazy"><b>Skylands</b></div>
-        <div><img src="/images/owb/minecraft.webp" alt="Minecraft environment" loading="lazy"><b>Minecraft</b></div>
-        <div><img src="/images/owb/mobile-manipulation.webp" alt="Mobile manipulation environment" loading="lazy"><b>Mobile manipulation</b></div>
-      </a>
       <div class="btn-links">
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://hither1.github.io/open-world-bench/" target="_blank" rel="noopener">Website</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://github.com/Hither1/open-world-bench" target="_blank" rel="noopener">Code</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://hither1.github.io/open-world-bench/blog/memory-pilots/" target="_blank" rel="noopener">Blog Post</a>
+      </div>
       </div>
     </div>
 
@@ -960,7 +976,17 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
     </div>
 
     <!-- DIRT -->
-    <div class="card-simple">
+    <div class="card-simple pub-has-media">
+      <div class="pub-media">
+        <video controls poster="/images/thumbnail.jpg">
+          <source src="/videos/talk.mp4" type="video/mp4">
+          <source src="/videos/talk.webm" type="video/webm">
+          <!-- Optional captions/subtitles -->
+          <track src="/videos/talk.en.vtt" kind="subtitles" srclang="en" label="English">
+          Sorry, your browser doesn't support embedded videos.
+        </video>
+      </div>
+      <div class="pub-body">
       <div class="article-metadata">
         <div>
           <span ><a href="https://">Joseph Bejjani</a></span>, <span ><a href="">Chengrui Wang</a></span>, <span ><a href="https://www.chasevanamburg.com/">Chase Van Amburg</a></span>, <span ><b>Huangyuan Su</b></span>,  <span ><a href="">Yasin Mazloumi</a></span>, <span ><a href="">Naeem Khoshnevis</a></span>, <span ><a href="">Sham Kakade</a></span>, <span ><a href="https://xkianteb.github.io/">Kiante Brantley</a></span>, <span ><a href="">Aaron Walsman</a></span>
@@ -970,17 +996,11 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
       </div>
       <h3 class="article-title mb-1 mt-3"><a href="https://arxiv.org/abs/2510.18221v2">The Emergence of Complex Behavior in Large-Scale Ecological Environments</a></h3>
       <div class="btn-links">
-        <video controls width="340" poster="/images/thumbnail.jpg">
-          <source src="/videos/talk.mp4" type="video/mp4">
-          <source src="/videos/talk.webm" type="video/webm">
-          <!-- Optional captions/subtitles -->
-          <track src="/videos/talk.en.vtt" kind="subtitles" srclang="en" label="English">
-          Sorry, your browser doesn't support embedded videos.
-        </video>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="" target="_blank" rel="noopener">Code</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://arxiv.org/abs/2510.18221v2" target="_blank" rel="noopener">arXiv</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://x.com/jbejjani2022/status/1982846472782843907?s=20" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="margin-right:3px;vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>X Thread</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://kempnerinstitute.harvard.edu/news/what-happens-when-ai-isnt-trained-but-evolves/" target="_blank" rel="noopener">Blog Post</a>
+      </div>
       </div>
     </div>
 
@@ -1115,7 +1135,11 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
     <h2 class="mb-3">2025</h2>
 
     <!-- COLM 2025 -->
-    <div class="card-simple">
+    <div class="card-simple pub-has-media">
+      <div class="pub-media">
+        <iframe src="https://vlm-concept-visualization.com/" height="400" title="VLM concept visualization demo"></iframe>
+      </div>
+      <div class="pub-body">
       <div class="article-metadata">
         <div>
           <span ><a href="https://www.isabelpapad.com/">Isabel Papadimitriou*</a></span>, <span ><b>Huangyuan Su*</b></span>, <span ><a href="https://thomasfel.fr/">Thomas Fel*</a></span>, <span ><a href="">Naomi Saphra</a></span>, <span ><a href="">Sham Kakade</a></span>, <span ><a href="">Stephanie Gil</a></span>
@@ -1127,8 +1151,6 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
         <a href="/publication/">Interpreting the Linear Structure of Vision-language Model Embedding Spaces</a>
       </h3>
       <a href="https://vlm-concept-visualization.com/" target="_blank">Click here to open our demo in a new tab</a>
-
-      <iframe src="https://vlm-concept-visualization.com/" width="350" height="400" style="border:1px solid black;"></iframe>
       <div class="btn-links">
         <br><font color=red>Spotlight & Oral Presentation</font>
 
@@ -1137,9 +1159,14 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="https://kempnerinstitute.harvard.edu/research/deeper-learning/interpreting-the-linear-structure-of-vision-language-model-embedding-spaces/" target="_blank" rel="noopener">Blog Post</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="margin-right:3px;vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>X Thread</a>
       </div>
+      </div>
     </div>
 
-    <div class="card-simple">
+    <div class="card-simple pub-has-media">
+      <div class="pub-media">
+        <img src="/images/BUGS.png" alt="DIRT thumbnail">
+      </div>
+      <div class="pub-body">
       <div class="article-metadata">
         <div>
           <span ><a href="">Chengrui Wang</a></span>, <span ><a href="https://www.chasevanamburg.com/">Chase Van Amburg</a></span>, <span ><b>Huangyuan Su</b></span>, <span ><a href="https://">Joseph Bejjani</a></span>,  <span ><a href="">Yasin Mazloumi</a></span>, <span ><a href="">Naeem Khoshnevis</a></span>, <span ><a href="">Sham Kakade</a></span>, <span ><a href="https://xkianteb.github.io/">Kiante Brantley</a></span>, <span ><a href="">Aaron Walsman</a></span>
@@ -1149,20 +1176,14 @@ I have also held research intern positions at the <a href="https://www.amazon.sc
       </div>
       <h3 class="article-title mb-1 mt-3"><a href="/publication/">DIRT: The <u>D</u>istributed <u>I</u>ntelligent <u>R</u>eplicator <u>T</u>oolkit</a></h3>
       <div class="btn-links">
-        <img src="/images/BUGS.png" alt="Talk thumbnail" width="340">
-        <!-- <video controls width="340" poster="/images/thumbnail.jpg">
-          <source src="/videos/talk.mp4" type="video/mp4">
-          <source src="/videos/talk.webm" type="video/webm">
-          <track src="/videos/talk.en.vtt" kind="subtitles" srclang="en" label="English">
-          Sorry, your browser doesn't support embedded videos.
-        </video> -->
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="" target="_blank" rel="noopener">Code</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="" target="_blank" rel="noopener">arXiv</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="margin-right:3px;vertical-align:middle"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>X Thread</a>
         <a class="btn btn-outline-primary my-1 mr-1 btn-sm" href="" target="_blank" rel="noopener">Blog Post</a>
       </div>
+      </div>
     </div>
-    
+
   </div>
 
   <!-- Column 3: 2024–2022 -->
